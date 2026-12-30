@@ -2834,7 +2834,10 @@ def git_gq_record(name):
     cmd_lst= ["git", "commit"]
     if name:
         cmd_lst.extend(["-m", name])
-    system_simple(cmd_lst)
+    try:
+        system_simple(cmd_lst)
+    except IOError:
+        raise GitGqException(f"{' '.join(cmd_lst)!r} failed.") from None
 
 def git_gq_refresh(message, file, edit, no_add):
     """refresh command."""
