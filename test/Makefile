@@ -80,6 +80,7 @@ git_gq_show.out: git_gq_new.tst
 git_gq_continue.out: git_gq_add_2.tst
 git_gq_abort.out: git_gq_add_2.tst
 git_gq_conflict_err.out: git_gq_add_2.tst
+git_gq_clear_conflict.out: git_gq_add_2.tst
 git_gq_glog.out: git_gq_add_2.tst
 git_gq_backup.out: git_gq_new.tst
 git_gq_backup_restore_revert.out: git_gq_new.tst

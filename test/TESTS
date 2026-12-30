@@ -10,6 +10,7 @@ X                               change-order
 X                               commands
 git_gq_continue                 continue
 git_gq_conflict_err             test if commands fail due to conflict
+git_gq_clear_conflict           clear-conflict
 git_gq_delete                   delete
 X                               doc
 git_gq_show                     show

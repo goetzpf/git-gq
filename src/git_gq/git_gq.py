@@ -276,6 +276,15 @@ Miscellaneous commands
     CMD is a sub-command, ``files`` shows files changed by the patch,
     ``show`` shows the patch.
 
+  clear-conflict
+    This is to fix a problem when git-gq means that the repository is in a
+    conflicted state but git itself says this isn't the case with a message
+    like 'Resolve operation not in progress, we are not resuming'. Be
+    careful, if you are unsure what this is, make a backup copy of the 
+    current state of the repository before you continue. This command just
+    removes the internal conflict marker of git-gq, it doesn't change anything
+    in the git repository.
+
   glog
     Graphical log, display all commits and branches as a tree on the console.
     To see changed files use this with option '--stat'. To see the patches use
@@ -621,6 +630,19 @@ complicated, you can abort the last command with::
 
 In this case you may have to compare two versions of files and apply changes
 directly.
+
+.. attention::
+   In rare cases, especially when you try to fix a conflict without the
+   proper ``git gq`` commands, it may happen that you resolve the conflict for
+   ``git`` while for ``git gq`` the conflict still exists. Only in this case
+   run the following command. It is advised to make a backup copy of your whole
+   repository before you do this.
+
+This command clears just the conflict marker ``git gq`` has. It does not
+change anything in the git repository itself::
+
+  git gq clear-conflict
+
 '''
 
 DOC_EXAMPLES=\
@@ -1160,11 +1182,11 @@ QUEUEFILE=ojoin(TOPPATCHDIR, "queue")
 
 
 ALL_COMMANDS={\
-    "abort", "applied", "backup", "change-order", "commands", "completion",
-    "conflict", "continue", "delete", "doc", "edit", "export", "fold", "glog",
-    "goto", "help", "import", "init", "man", "new", "parent", "pop", "push",
-    "qname", "qrepo", "record", "refresh", "restore", "revert", "show",
-    "unapplied"} # type: ignore
+    "abort", "applied", "backup", "change-order", "clear-conflict", "commands",
+    "completion", "conflict", "continue", "delete", "doc", "edit", "export",
+    "fold", "glog", "goto", "help", "import", "init", "man", "new", "parent",
+    "pop", "push", "qname", "qrepo", "record", "refresh", "restore", "revert",
+    "show", "unapplied"} # type: ignore
 
 # ---------------------------------------------------------
 # documentation functions
@@ -3022,7 +3044,15 @@ def git_gq_abort():
     if not conflict_exists():
         raise GitGqException("Error, there currently is no conflict "
                              "to resolve.")
-    git_am_abort()
+    try:
+        git_am_abort()
+    except IOError:
+        raise GitGqException("'git am --abort' failed. Be careful here, you "
+                             "may want to use\n"
+                             "'git gq clear-conflict' if git gq thinks there\n"
+                             "is a conflict but git says there isn't.") from None
+
+
     clear_conflict()
     #git_rm_reject_files()
     # remove left over added files:
@@ -3030,6 +3060,10 @@ def git_gq_abort():
     git_revert()
     sh_rm_f(UNKNOWN1_FILENAME, UNKNOWN2_FILENAME,
             sh_file_new(SERIESFILE), ojoin(PATCHDIR, "PUSH"))
+
+def git_gq_clear_conflict():
+    """Just remove the internal conflict state marker."""
+    clear_conflict()
 
 def git_gq_conflict(cmd):
     """conflict command."""
@@ -3281,6 +3315,11 @@ def process(args, rest):
         if command=="abort":
             check_command_args(command, command_args, None, 0)
             git_gq_abort()
+            return
+
+        if command=="clear-conflict":
+            check_command_args(command, command_args, None, 0)
+            git_gq_clear_conflict()
             return
 
         if command=="conflict":
