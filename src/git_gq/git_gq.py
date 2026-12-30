@@ -2813,15 +2813,19 @@ def git_gq_new(name, no_add):
     check_conflict(True)
     if not no_add:
         git_add_changes(add_unknown_files= False)
-    cmd_list= ["git", "commit"]
+    cmd_lst= ["git", "commit"]
     if not name:
         # if this case an editor will (probably) be started
         git_mk_changes_files(only_diff_patch= True)
     else:
-        cmd_list.extend(["-m", name])
-    system_simple(cmd_list)
-    if not name:
-        git_rm_changes_files()
+        cmd_lst.extend(["-m", name])
+    try:
+        system_simple(cmd_lst)
+    except IOError:
+        raise GitGqException(f"{' '.join(cmd_lst)!r} failed.") from None
+    finally:
+        if not name:
+            git_rm_changes_files()
 
 def git_gq_record(name):
     """record command."""
