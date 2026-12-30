@@ -221,6 +221,10 @@ Patch management commands
     Create new patch (commit) with log-message NAME. NAME is meant as a
     preliminary commit message, it should be a single line without spaces. If
     NAME is omitted, you can enter a complete log message interactively.
+    All changes in files known to git are added to the new patch. If you want
+    to add new files, add them with ``git add`` first. If you want complete
+    control over the changes added, run ``git add`` yourself and then run
+    this command with option ``--no-add``.
 
   record [NAME]  
     Interactively select changes for a new patch (commit with log-message
@@ -249,7 +253,9 @@ Patch management commands
     Fold patch 'NAME' to the top patch. Patch 'NAME' must not have been applied
     already. Note that the log message of the fold-patch is appended to the
     existing log message. You can change the log message with
-    ``git gq refresh -e``.
+    ``git gq refresh -e``. All changes in files known to git are also added to
+    the top patch. If you don't want this, run this command with option
+    ``--no-add``.
 
   edit NAME|REGEXP
     Call an editor to edit the patch file of an unapplied patch. 
@@ -2955,6 +2961,8 @@ def git_gq_fold(name_regexp, edit, force, no_add):
         else:
             git_add_changes(add_unknown_files= False)
             git_add(filelist)
+    else:
+        git_add(filelist)
     if edit:
         git_mk_changes_files(only_diff_patch= False)
     # if edit is True, git_amend will start an editor to edit the combination
@@ -3392,8 +3400,12 @@ def main():
     parser.add_argument("-N", "--no-add",
                         action="store_true",
                         help="new/refresh/fold: DO NOT add all modified "
-                             "changes to patch, continue: DO NOT add all "
-                             "modified and unknown changes to patch."
+                             "files to patch, continue: DO NOT add all "
+                             "modified files to patch. Note that unknown "
+                             "files are never added automatically except "
+                             "for the NULL revision. Note also that stages "
+                             "already staged for commit are not effected by "
+                             "this option."
                        )
     parser.add_argument("-e", "--edit",
                         action="store_true",
