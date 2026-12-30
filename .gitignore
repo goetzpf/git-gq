@@ -16,3 +16,10 @@
 /administration_tools/git-gq-pages
 
 /dist
+/dist-github
+
+/.gqpatches
+/src/git_gq/__pycache__
+/src/git_gq/doc
+/src/git_gq/man
+/src/git_gq.egg-info
