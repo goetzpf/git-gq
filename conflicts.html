@@ -6,16 +6,16 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Conflicts and conflict resolution &mdash; git-gq 2.2.1 documentation</title>
+  <title>Conflicts and conflict resolution &mdash; git-gq 2.3.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
-      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=7a5cd723" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=03cfa1a5" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=16656018"></script>
-      <script src="_static/doctools.js?v=9bcbadda"></script>
-      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/documentation_options.js?v=c3c8ae58"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
@@ -236,6 +236,19 @@ complicated, you can abort the last command with:</p>
 </div>
 <p>In this case you may have to compare two versions of files and apply changes
 directly.</p>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>In rare cases, especially when you try to fix a conflict without the
+proper <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">gq</span></code> commands, it may happen that you resolve the conflict for
+<code class="docutils literal notranslate"><span class="pre">git</span></code> while for <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">gq</span></code> the conflict still exists. Only in this case
+run the following command. It is advised to make a backup copy of your whole
+repository before you do this.</p>
+</div>
+<p>This command clears just the conflict marker <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">gq</span></code> has. It does not
+change anything in the git repository itself:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">git</span> <span class="n">gq</span> <span class="n">clear</span><span class="o">-</span><span class="n">conflict</span>
+</pre></div>
+</div>
 </section>
 
 
@@ -249,7 +262,7 @@ directly.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2025, Goetz Pfeiffer &lt;goetzpf@googlemail.com&gt;.</p>
+    <p>&#169; Copyright 2026, Goetz Pfeiffer &lt;goetzpf@googlemail.com&gt;.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

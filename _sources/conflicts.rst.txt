@@ -116,3 +116,16 @@ complicated, you can abort the last command with::
 
 In this case you may have to compare two versions of files and apply changes
 directly.
+
+.. attention::
+   In rare cases, especially when you try to fix a conflict without the
+   proper ``git gq`` commands, it may happen that you resolve the conflict for
+   ``git`` while for ``git gq`` the conflict still exists. Only in this case
+   run the following command. It is advised to make a backup copy of your whole
+   repository before you do this.
+
+This command clears just the conflict marker ``git gq`` has. It does not
+change anything in the git repository itself::
+
+  git gq clear-conflict
+
